@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mahlakanye Joseph Lekganyane — CV</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #62707d;
+    --accent: #0f4c5c;
+    --accent-soft: #e7eef0;
+    --line: #d7dee2;
+    --sidebar-bg: #0f4c5c;
+    --sidebar-ink: #eaf2f4;
+    --sidebar-muted: #b8cdd3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: #eef1f3;
+    line-height: 1.42;
+    font-size: 12.5px;
+  }
+
+  /* ---- Toolbar (screen only) ---- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+  }
+  .btn {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform .08s ease, box-shadow .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(15,76,92,.3); }
+  .btn-ghost { background: var(--accent-soft); color: var(--accent); }
+
+  /* ---- Page ---- */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 70mm 1fr;
+    box-shadow: 0 8px 30px rgba(0,0,0,.12);
+    overflow: hidden;
+  }
+
+  /* ---- Sidebar ---- */
+  .sidebar {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-ink);
+    padding: 26px 22px;
+  }
+  .name-block { margin-bottom: 8px; }
+  .name { font-size: 25px; font-weight: 700; line-height: 1.1; letter-spacing: .3px; }
+  .role { margin-top: 6px; font-size: 12.5px; color: var(--sidebar-muted); font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
+
+  .sidebar-section { margin-top: 18px; }
+  .sidebar-section h2 {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+  }
+
+  .contact-item { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 9px; font-size: 12px; color: var(--sidebar-ink); }
+  .contact-item .ic { flex: 0 0 16px; opacity: .9; }
+  .contact-item a { color: var(--sidebar-ink); text-decoration: none; word-break: break-word; }
+
+  .skill { margin-bottom: 8px; }
+  .skill .skill-name { font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+  .bar { height: 5px; border-radius: 4px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: #7fd1c4; border-radius: 4px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 11px; padding: 3px 9px; border-radius: 20px; background: rgba(255,255,255,.12); color: var(--sidebar-ink); }
+
+  .lang-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: var(--sidebar-ink); }
+  .lang-row span:last-child { color: var(--sidebar-muted); }
+
+  /* ---- Main ---- */
+  .main { padding: 26px 30px 26px; }
+
+  .main-section { margin-bottom: 16px; }
+  .main-section:last-child { margin-bottom: 0; }
+  .main-section > h2 {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .main-section > h2::after { content: ""; flex: 1; height: 2px; background: var(--accent-soft); }
+
+  .summary { color: var(--muted); font-size: 12.5px; text-align: justify; }
+
+  .entry { position: relative; padding-left: 18px; margin-bottom: 12px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 5px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .entry::after {
+    content: "";
+    position: absolute;
+    left: 4px; top: 16px; bottom: -10px;
+    width: 1.5px;
+    background: var(--line);
+  }
+  .entry:last-child::after { display: none; }
+
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .entry-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .entry-date { font-size: 11px; font-weight: 600; color: #fff; background: var(--accent); padding: 2px 9px; border-radius: 12px; white-space: nowrap; }
+  .entry-org { font-size: 12px; font-weight: 600; color: var(--accent); margin: 1px 0 5px; }
+  .entry ul { margin: 5px 0 0 16px; }
+  .entry ul li { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+
+  .edu-grid { display: grid; gap: 11px; }
+  .edu-item { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 9px; border-bottom: 1px dashed var(--line); }
+  .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .edu-item .e-title { font-weight: 700; font-size: 12.5px; }
+  .edu-item .e-sub { font-size: 11.5px; color: var(--muted); }
+  .edu-item .e-date { font-size: 11px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+  .ref { font-size: 12px; color: var(--muted); }
+  .ref strong { color: var(--ink); }
+
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .toolbar { display: none; }
+    .page { width: auto; min-height: auto; margin: 0; box-shadow: none; }
+    @page { size: A4; margin: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn btn-primary" onclick="window.print()">⤓ Download / Print PDF</button>
+    <a class="btn btn-ghost" href="Mahlakanye_Lekganyane_CV.pdf" download>Download PDF file</a>
+  </div>
+
+  <div class="page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="name-block">
+        <div class="name">Mahlakanye Joseph Lekganyane</div>
+        <div class="role">Graphic Designer &amp; Software Engineer</div>
+      </div>
+
+      <section class="sidebar-section">
+        <h2>Contact</h2>
+        <div class="contact-item"><span class="ic">✉</span><a href="mailto:Mahlakanye18@gmail.com">Mahlakanye18@gmail.com</a></div>
+        <div class="contact-item"><span class="ic">☎</span><span>073 115 5508</span></div>
+        <div class="contact-item"><span class="ic">⌂</span><span>Horizon View, Roodepoort, Johannesburg, Gauteng 1724</span></div>
+        <div class="contact-item"><span class="ic">⚇</span><a href="https://github.com/mahlakanyeL">github.com/mahlakanyeL</a></div>
+        <div class="contact-item"><span class="ic">in</span><a href="#">LinkedIn</a></div>
+      </section>
+
+      <section class="sidebar-section">
+        <h2>Technical Skills</h2>
+        <div class="skill"><div class="skill-name">Adobe Illustrator</div><div class="bar"><span style="width:92%"></span></div></div>
+        <div class="skill"><div class="skill-name">Adobe Photoshop</div><div class="bar"><span style="width:90%"></span></div></div>
+        <div class="skill"><div class="skill-name">Adobe InDesign</div><div class="bar"><span style="width:85%"></span></div></div>
+        <div class="skill"><div class="skill-name">Adobe Premiere Pro</div><div class="bar"><span style="width:78%"></span></div></div>
+        <div class="skill"><div class="skill-name">HTML &amp; CSS</div><div class="bar"><span style="width:85%"></span></div></div>
+        <div class="skill"><div class="skill-name">JavaScript</div><div class="bar"><span style="width:75%"></span></div></div>
+        <div class="skill"><div class="skill-name">Python</div><div class="bar"><span style="width:72%"></span></div></div>
+      </section>
+
+      <section class="sidebar-section">
+        <h2>Languages</h2>
+        <div class="lang-row"><span>English</span><span>Fluent</span></div>
+        <div class="lang-row"><span>Sepedi</span><span>Native</span></div>
+        <div class="lang-row"><span>Setswana</span><span>Fluent</span></div>
+        <div class="lang-row"><span>Sesotho</span><span>Fluent</span></div>
+        <div class="lang-row"><span>isiZulu</span><span>Proficient</span></div>
+        <div class="lang-row"><span>Afrikaans</span><span>Proficient</span></div>
+      </section>
+
+      <section class="sidebar-section">
+        <h2>Certificates</h2>
+        <div class="chips">
+          <span class="chip">Adobe Photoshop (International) — 2022/23</span>
+          <span class="chip">Programming Foundation NQF4 — 2023/24</span>
+          <span class="chip">Software Engineering NQF6 — 2025/26</span>
+          <span class="chip">Azure Data Fundamentals</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <section class="main-section">
+        <h2>Profile</h2>
+        <p class="summary">
+          Highly motivated and versatile creative-technical professional combining graphic design expertise with software
+          engineering skills. Strong problem-solver with effective communication and adaptability across diverse environments.
+          Detail-oriented and proactive, I bring creativity and analytical thinking to every task to deliver high-quality results
+          efficiently — thriving in both independent and collaborative settings while continuously expanding my skill set.
+        </p>
+      </section>
+
+      <section class="main-section">
+        <h2>Professional Experience</h2>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">IT Intern</div>
+            <div class="entry-date">3 months</div>
+          </div>
+          <div class="entry-org">Coast IT</div>
+          <ul>
+            <li>Completed a 3-month internship supporting day-to-day IT operations and technical projects.</li>
+            <li>Assisted with troubleshooting hardware, software and connectivity issues for end users.</li>
+            <li>Collaborated with the technical team to deliver and document solutions on schedule.</li>
+            <li>Applied software engineering and design skills to support internal tools and digital assets.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Junior Assistant Graphic Designer (Intern)</div>
+          </div>
+          <div class="entry-org">Nyalu Communication</div>
+          <ul>
+            <li>Supported senior designers in creating visually appealing content across digital and print platforms.</li>
+            <li>Developed design concepts, layouts and graphics aligned with branding guidelines.</li>
+            <li>Produced logos, social media graphics, brochures and marketing materials using Adobe Creative Suite.</li>
+            <li>Handled revisions and kept up with design trends to contribute fresh, innovative ideas.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="main-section">
+        <h2>Education</h2>
+        <div class="edu-grid">
+          <div class="edu-item">
+            <div><div class="e-title">Software Engineering (NQF6)</div><div class="e-sub">CTU Training Solutions — Roodepoort, South Africa</div></div>
+            <div class="e-date">2025/2026</div>
+          </div>
+          <div class="edu-item">
+            <div><div class="e-title">Programming Foundation (NQF4)</div><div class="e-sub">CTU Training Solutions</div></div>
+            <div class="e-date">2023/2024</div>
+          </div>
+          <div class="edu-item">
+            <div><div class="e-title">Graphic Design Certificate</div><div class="e-sub">CTU Training Solutions</div></div>
+            <div class="e-date">2022</div>
+          </div>
+          <div class="edu-item">
+            <div><div class="e-title">Matric (National Senior Certificate)</div><div class="e-sub">Hoërskool Roodepoort</div></div>
+            <div class="e-date">2020</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="main-section">
+        <h2>Projects</h2>
+        <div class="entry">
+          <div class="entry-head"><div class="entry-title">Design Portfolio</div></div>
+          <ul><li>Curated portfolio of branding, layout and digital design work showcasing Adobe Creative Suite proficiency.</li></ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><div class="entry-title">School Group Project</div></div>
+          <ul><li>Collaborative software project applying Python, HTML/CSS and JavaScript fundamentals.</li></ul>
+        </div>
+      </section>
+
+      <section class="main-section">
+        <h2>References</h2>
+        <p class="ref"><strong>Herbert Chaunzwa</strong> — Supervisor, Nyalu Communication &nbsp;·&nbsp; 071 892 4829</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
