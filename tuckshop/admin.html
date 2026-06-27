@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Basa Tuckshop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-store"></i>
+                <span>Basa Tuckshop</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Menu
+                </a>
+                <a href="orders.html" class="nav-link">
+                    <i class="fas fa-receipt"></i> My Orders
+                </a>
+                <a href="admin.html" class="nav-link active">
+                    <i class="fas fa-cog"></i> Admin
+                </a>
+            </div>
+            <div class="nav-cart" id="nav-cart" onclick="window.location.href='index.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cart-badge">0</span>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="mobile-nav-link">
+            <i class="fas fa-home"></i> Menu
+        </a>
+        <a href="orders.html" class="mobile-nav-link">
+            <i class="fas fa-receipt"></i> My Orders
+        </a>
+        <a href="admin.html" class="mobile-nav-link active">
+            <i class="fas fa-cog"></i> Admin
+        </a>
+    </div>
+
+    <main class="main-content admin-page">
+        <div class="page-header">
+            <h1><i class="fas fa-cog"></i> Admin Panel</h1>
+            <p>Manage products, orders, and tuckshop settings</p>
+        </div>
+
+        <div class="admin-stats" id="admin-stats">
+            <div class="stat-card">
+                <div class="stat-icon orders-icon">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="stat-total-orders">0</span>
+                    <span class="stat-label">Total Orders</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon pending-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="stat-pending-orders">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon revenue-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="stat-revenue">R0</span>
+                    <span class="stat-label">Total Revenue</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon products-icon">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number" id="stat-products">0</span>
+                    <span class="stat-label">Products</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchAdminTab('orders', this)">
+                <i class="fas fa-receipt"></i> Orders
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('products', this)">
+                <i class="fas fa-box"></i> Products
+            </button>
+        </div>
+
+        <section class="admin-section" id="admin-orders-section">
+            <div class="section-header">
+                <h2>Order Management</h2>
+                <div class="section-actions">
+                    <select id="admin-order-filter" onchange="filterAdminOrders(this.value)">
+                        <option value="all">All Orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="ready">Ready</option>
+                        <option value="collected">Collected</option>
+                    </select>
+                </div>
+            </div>
+            <div class="admin-orders-list" id="admin-orders-list">
+                <!-- Orders loaded dynamically -->
+            </div>
+            <div class="empty-state" id="admin-orders-empty" style="display: none;">
+                <i class="fas fa-inbox"></i>
+                <h3>No orders</h3>
+                <p>Orders will appear here when students place them</p>
+            </div>
+        </section>
+
+        <section class="admin-section" id="admin-products-section" style="display: none;">
+            <div class="section-header">
+                <h2>Product Management</h2>
+                <button class="btn-primary" onclick="openProductModal()">
+                    <i class="fas fa-plus"></i> Add Product
+                </button>
+            </div>
+            <div class="admin-products-list" id="admin-products-list">
+                <!-- Products loaded dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <div class="product-modal-overlay" id="product-modal-overlay" onclick="closeProductModal()"></div>
+    <div class="product-modal" id="product-modal">
+        <div class="modal-header">
+            <h2 id="product-modal-title">Add New Product</h2>
+            <button class="cart-close" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <form id="product-form" onsubmit="saveProduct(event)">
+            <div class="form-group">
+                <label for="product-name">Product Name</label>
+                <input type="text" id="product-name" required placeholder="e.g. Cheese Burger">
+            </div>
+            <div class="form-group">
+                <label for="product-price">Price (R)</label>
+                <input type="number" id="product-price" required min="0" step="0.50" placeholder="e.g. 25.00">
+            </div>
+            <div class="form-group">
+                <label for="product-category">Category</label>
+                <select id="product-category" required>
+                    <option value="snacks">Snacks</option>
+                    <option value="drinks">Drinks</option>
+                    <option value="meals">Meals</option>
+                    <option value="sweets">Sweets</option>
+                    <option value="stationery">Stationery</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="product-emoji">Icon (emoji)</label>
+                <input type="text" id="product-emoji" required placeholder="e.g. &#x1F354;">
+            </div>
+            <div class="form-group">
+                <label for="product-stock">
+                    <input type="checkbox" id="product-stock" checked> In Stock
+                </label>
+            </div>
+            <input type="hidden" id="product-edit-id" value="">
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeProductModal()">Cancel</button>
+                <button type="submit" class="btn-primary">Save Product</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Basa Tuckshop. All rights reserved.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
